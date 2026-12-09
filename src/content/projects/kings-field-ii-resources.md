@@ -5,6 +5,7 @@ type: resources
 platforms: [PS1]
 areas: [Retro]
 status: Released
+cover: /covers/kings-field-ii-resources.webp
 updated: 2026-12-09
 featured: true
 links:

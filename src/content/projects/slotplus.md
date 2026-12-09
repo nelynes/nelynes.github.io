@@ -5,6 +5,7 @@ type: tools
 platforms: [Handhelds]
 areas: [Retro, Emulation]
 status: In progress
+cover: /covers/slotplus.webp
 updated: 2026-12-09
 featured: true
 links:

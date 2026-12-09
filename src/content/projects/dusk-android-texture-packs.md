@@ -5,6 +5,7 @@ type: guides
 platforms: [Android]
 areas: [Retro, Emulation]
 status: Released
+cover: /covers/dusk-android-texture-packs.webp
 updated: 2026-12-09
 links:
   - { label: "Current guide on Notion", url: "https://nelynes.notion.site/Dusk-Texture-Packs-Android-35d83098d7e480baaf8fdc21d7005288" }

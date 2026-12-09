@@ -5,6 +5,7 @@ type: tools
 platforms: [WonderSwan]
 areas: [Retro]
 status: In progress
+cover: /covers/swanfront.webp
 updated: 2026-12-09
 links:
   - { label: "swanfront on GitHub", url: "https://github.com/nelynes/swanfront" }
