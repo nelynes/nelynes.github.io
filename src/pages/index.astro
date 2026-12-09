@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE, TYPES, url } from '../consts';
+const projects = (await getCollection('projects')).sort((a, b) => +b.data.updated - +a.data.updated);
+const featured = projects.filter((p) => p.data.featured);
+const recent = projects.slice(0, 6);
+const reviews = (await getCollection('reviews')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <h1>Retro Nelynes</h1>
+    <p>{SITE.tagline} Everything here is free to use. Grab what helps, and share it with anyone who might like it.</p>
+    <div class="type-links">
+      {Object.entries(TYPES).map(([k, t]) => <a href={url(`/projects/?type=${k}`)}>{t.label}</a>)}
+    </div>
+  </section>
+
+  {featured.length > 0 && (
+    <section>
+      <h2>Featured</h2>
+      <div class="grid">{featured.map((p) => <ProjectCard project={p} />)}</div>
+    </section>
+  )}
+
+  <section>
+    <h2>Recently updated</h2>
+    <div class="grid">{recent.map((p) => <ProjectCard project={p} />)}</div>
+    <p><a href={url('/projects/')}>See all {projects.length} projects →</a></p>
+  </section>
+
+  <section>
+    <h2>Latest reviews</h2>
+    <ul class="list">
+      {reviews.map((r) => (
+        <li><a href={url(`/reviews/${r.id}/`)}>{r.data.title}</a> <span class="muted">({r.data.platform})</span><br /><span class="muted">{r.data.summary}</span></li>
+      ))}
+    </ul>
+  </section>
+</Base>

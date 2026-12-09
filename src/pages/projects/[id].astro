@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { TYPES, slugify, url } from '../../consts';
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { id: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base title={d.title} description={d.summary}>
+  <article class="project">
+    <p class="eyebrow"><a href={url(`/projects/?type=${d.type}`)}>{TYPES[d.type].label}</a></p>
+    <h1>{d.title}</h1>
+    <p class="lede">{d.summary}</p>
+    {d.cover && <img class="hero-img" src={url(d.cover)} alt="" />}
+    <dl class="facts">
+      <dt>Status</dt><dd><span class={`status status-${slugify(d.status)}`}>{d.status}</span></dd>
+      {d.platforms.length > 0 && <><dt>Platforms</dt><dd>{d.platforms.map((p) => <a class="chip" href={url(`/projects/?tag=${slugify(p)}`)}>{p}</a>)}</dd></>}
+      {d.areas.length > 0 && <><dt>Area</dt><dd>{d.areas.map((a) => <a class="chip" href={url(`/projects/?tag=${slugify(a)}`)}>{a}</a>)}</dd></>}
+      <dt>Updated</dt><dd>{d.updated.toISOString().slice(0, 10)}</dd>
+    </dl>
+    {d.links.length > 0 && <div class="buttons">{d.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}</div>}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

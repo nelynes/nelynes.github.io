@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { TYPES, AREAS, slugify } from '../../consts';
+const projects = (await getCollection('projects')).sort((a, b) => +b.data.updated - +a.data.updated);
+const platforms = [...new Set(projects.flatMap((p) => p.data.platforms))].sort();
+---
+<Base title="Projects" description="Every Retro Nelynes project, filterable by type, platform and area.">
+  <h1>Projects</h1>
+  <div class="filters" id="filters">
+    <div class="filter-row">
+      <span class="filter-label">Type</span>
+      <button data-type="" class="active">All</button>
+      {Object.entries(TYPES).map(([k, t]) => <button data-type={k}>{t.label}</button>)}
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Area</span>
+      {AREAS.filter((a) => projects.some((p) => p.data.areas.includes(a))).map((a) => <button data-tag={slugify(a)}>{a}</button>)}
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Platform</span>
+      {platforms.map((p) => <button data-tag={slugify(p)}>{p}</button>)}
+    </div>
+  </div>
+  <p class="muted" id="count"></p>
+  <div class="grid" id="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    let type = params.get('type') ?? '';
+    let tag = params.get('tag') ?? '';
+    const cards = [...document.querySelectorAll<HTMLElement>('#grid .card')];
+    const typeBtns = [...document.querySelectorAll<HTMLButtonElement>('#filters [data-type]')];
+    const tagBtns = [...document.querySelectorAll<HTMLButtonElement>('#filters [data-tag]')];
+    function apply() {
+      let n = 0;
+      for (const c of cards) {
+        const ok = (!type || c.dataset.type === type) && (!tag || (c.dataset.tags ?? '').split(' ').includes(tag));
+        c.hidden = !ok; if (ok) n++;
+      }
+      typeBtns.forEach((b) => b.classList.toggle('active', b.dataset.type === type));
+      tagBtns.forEach((b) => b.classList.toggle('active', b.dataset.tag === tag));
+      document.getElementById('count')!.textContent = `${n} project${n === 1 ? '' : 's'}`;
+      const q = new URLSearchParams();
+      if (type) q.set('type', type);
+      if (tag) q.set('tag', tag);
+      history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+    }
+    typeBtns.forEach((b) => b.addEventListener('click', () => { type = b.dataset.type ?? ''; apply(); }));
+    tagBtns.forEach((b) => b.addEventListener('click', () => { tag = tag === b.dataset.tag ? '' : (b.dataset.tag ?? ''); apply(); }));
+    apply();
+  </script>
+</Base>

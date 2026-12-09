@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TYPES, slugify, url } from '../consts';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+const tags = [...d.platforms, ...d.areas].map(slugify);
+---
+<a class="card" href={url(`/projects/${project.id}/`)}
+   data-type={d.type} data-tags={tags.join(' ')}>
+  <div class="cover">
+    {d.cover ? <img src={url(d.cover)} alt="" loading="lazy" /> : <span class="cover-fallback">{d.title.slice(0, 2)}</span>}
+  </div>
+  <div class="card-body">
+    <span class="eyebrow">{TYPES[d.type].label}</span>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+    <div class="chips">
+      <span class={`status status-${slugify(d.status)}`}>{d.status}</span>
+      {d.platforms.map((p) => <span class="chip">{p}</span>)}
+    </div>
+  </div>
+</a>

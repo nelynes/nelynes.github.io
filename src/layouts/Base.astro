@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { SITE, url } from '../consts';
+interface Props { title?: string; description?: string }
+const { title, description = SITE.tagline } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const path = Astro.url.pathname;
+const nav = [
+  { href: url('/'), label: 'Home' },
+  { href: url('/projects/'), label: 'Projects' },
+  { href: url('/reviews/'), label: 'Reviews' },
+  { href: url('/about/'), label: 'About' },
+];
+const isActive = (href: string) => href === url('/') ? path === href : path.startsWith(href);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={url('/')}><span class="logo">NEL</span> Retro Nelynes</a>
+      <nav>
+        {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} Retro Nelynes</span>
+      <a href={SITE.github}>GitHub</a>
+    </footer>
+  </body>
+</html>

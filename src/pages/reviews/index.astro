@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../consts';
+const reviews = (await getCollection('reviews')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Reviews" description="Short reviews of retro games and handhelds.">
+  <h1>Reviews</h1>
+  <p class="muted">Short takes on retro games and handhelds.</p>
+  <ul class="list">
+    {reviews.map((r) => (
+      <li>
+        <a href={url(`/reviews/${r.id}/`)}>{r.data.title}</a> <span class="chip">{r.data.platform}</span>
+        <span class="muted">{r.data.date.toISOString().slice(0, 10)}</span><br />
+        <span class="muted">{r.data.summary}</span>
+      </li>
+    ))}
+  </ul>
+</Base>
