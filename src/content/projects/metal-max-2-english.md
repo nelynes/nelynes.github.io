@@ -5,6 +5,7 @@ type: translations
 platforms: [SFC]
 areas: [Retro, Emulation]
 status: In testing
+cover: /covers/metal-max-2-english.webp
 updated: 2026-12-09
 featured: true
 links: []

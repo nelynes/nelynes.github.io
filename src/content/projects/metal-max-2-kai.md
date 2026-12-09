@@ -5,6 +5,7 @@ type: translations
 platforms: [GBA]
 areas: [Retro, Emulation]
 status: In progress
+cover: /covers/metal-max-2-kai.webp
 updated: 2026-12-09
 links: []
 ---

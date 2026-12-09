@@ -5,6 +5,7 @@ type: resources
 platforms: [ES-DE, NeoStation]
 areas: [Emulation]
 status: Released
+cover: /covers/hacks-systems-art.webp
 updated: 2026-12-09
 links: []
 ---

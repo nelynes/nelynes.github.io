@@ -5,6 +5,7 @@ type: translations
 platforms: [SFC]
 areas: [Retro, Emulation]
 status: Planning
+cover: /covers/metal-max-2-retroachievements.webp
 updated: 2026-12-09
 links: []
 ---

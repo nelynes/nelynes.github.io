@@ -5,6 +5,7 @@ type: ports
 platforms: [RG DS, ROCKNIX]
 areas: [Emulation]
 status: Released
+cover: /covers/canvas-ds.webp
 updated: 2026-12-09
 links:
   - { label: "canvas-ds on GitHub", url: "https://github.com/nelynes/canvas-ds" }
