@@ -2,11 +2,14 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import SubscribeBox from '../components/SubscribeBox.astro';
+import { getAllReviews } from '../lib/reviews';
 import { SITE, TYPES, url } from '../consts';
 const projects = (await getCollection('projects')).sort((a, b) => +b.data.updated - +a.data.updated);
 const featured = projects.filter((p) => p.data.featured);
 const recent = projects.slice(0, 6);
-const reviews = (await getCollection('reviews')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const reviews = (await getAllReviews()).slice(0, 4);
 ---
 <Base>
   <section class="hero">
@@ -32,10 +35,9 @@ const reviews = (await getCollection('reviews')).sort((a, b) => +b.data.date - +
 
   <section>
     <h2>Latest reviews</h2>
-    <ul class="list">
-      {reviews.map((r) => (
-        <li><a href={url(`/reviews/${r.id}/`)}>{r.data.title}</a> <span class="muted">({r.data.platform})</span><br /><span class="muted">{r.data.summary}</span></li>
-      ))}
-    </ul>
+    <div class="grid">{reviews.map((r) => <ReviewCard review={r} />)}</div>
+    <p><a href={url('/reviews/')}>All reviews →</a></p>
   </section>
+
+  <SubscribeBox />
 </Base>

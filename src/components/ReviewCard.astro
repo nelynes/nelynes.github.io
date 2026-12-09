@@ -1,0 +1,22 @@
+---
+import type { ReviewItem } from '../lib/reviews';
+import { slugify } from '../consts';
+interface Props { review: ReviewItem }
+const { review: r } = Astro.props;
+---
+<a class="card review-card" href={r.href} data-series={slugify(r.series)}
+   {...(r.external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <div class="cover">
+    {r.image ? <img src={r.image} alt="" loading="lazy" /> : <span class="cover-fallback">{r.game.slice(0, 2)}</span>}
+  </div>
+  <div class="card-body">
+    <span class="eyebrow">{r.series}</span>
+    <h3>{r.game}</h3>
+    {r.summary && <p>{r.summary}</p>}
+    <div class="chips">
+      {r.platform && <span class="chip">{r.platform}</span>}
+      <span class="chip date">{r.date.toISOString().slice(0, 10)}</span>
+      {r.external && <span class="chip ext">Substack ↗</span>}
+    </div>
+  </div>
+</a>

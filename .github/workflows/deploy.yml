@@ -3,10 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily at 13:00 UTC: pulls new Substack reviews and republishes the site.
+    - cron: '0 13 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # lets the daily sync save new Substack posts to the repo
   pages: write
   id-token: write
 
@@ -19,6 +22,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pull new Substack reviews
+        # If Substack is down, the site still builds from the saved posts.
+        continue-on-error: true
+        run: node scripts/sync-substack.mjs
+      - name: Save new posts to the repo
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if ! git diff --quiet -- src/data/substack-posts.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/substack-posts.json
+            git commit -m "Sync Substack reviews"
+            git pull --rebase origin main && git push
+          fi
       - uses: withastro/action@v4
   deploy:
     needs: build

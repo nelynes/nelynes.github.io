@@ -1,19 +1,32 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { url } from '../../consts';
-const reviews = (await getCollection('reviews')).sort((a, b) => +b.data.date - +a.data.date);
+import ReviewCard from '../../components/ReviewCard.astro';
+import SubscribeBox from '../../components/SubscribeBox.astro';
+import { getAllReviews, SUBSTACK } from '../../lib/reviews';
+import { slugify } from '../../consts';
+const reviews = await getAllReviews();
+const series = [...new Set(reviews.map((r) => r.series))];
 ---
-<Base title="Reviews" description="Short reviews of retro games and handhelds.">
+<Base title="Reviews" description="Mini reviews of retro and indie games and handhelds.">
   <h1>Reviews</h1>
-  <p class="muted">Short takes on retro games and handhelds.</p>
-  <ul class="list">
-    {reviews.map((r) => (
-      <li>
-        <a href={url(`/reviews/${r.id}/`)}>{r.data.title}</a> <span class="chip">{r.data.platform}</span>
-        <span class="muted">{r.data.date.toISOString().slice(0, 10)}</span><br />
-        <span class="muted">{r.data.summary}</span>
-      </li>
-    ))}
-  </ul>
+  <p class="muted">Short takes on retro and indie games and handhelds. Most of them are on my <a href={SUBSTACK.url}>Substack</a>, and new posts show up here automatically.</p>
+  <SubscribeBox />
+  <div class="filters" id="filters">
+    <div class="filter-row">
+      <span class="filter-label">Series</span>
+      <button data-series="" class="active">All</button>
+      {series.map((s) => <button data-series={slugify(s)}>{s}</button>)}
+    </div>
+  </div>
+  <div class="grid" id="grid">{reviews.map((r) => <ReviewCard review={r} />)}</div>
+
+  <script>
+    const cards = [...document.querySelectorAll<HTMLElement>('#grid .card')];
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('#filters [data-series]')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const s = b.dataset.series ?? '';
+      cards.forEach((c) => { c.hidden = !!s && c.dataset.series !== s; });
+      btns.forEach((x) => x.classList.toggle('active', x === b));
+    }));
+  </script>
 </Base>
