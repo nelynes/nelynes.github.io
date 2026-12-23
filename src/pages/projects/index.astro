@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import KofiBox from '../../components/KofiBox.astro';
 import { TYPES, AREAS, slugify } from '../../consts';
 const projects = (await getCollection('projects')).sort((a, b) => +b.data.updated - +a.data.updated);
 const platforms = [...new Set(projects.flatMap((p) => p.data.platforms))].sort();
@@ -25,6 +26,7 @@ const platforms = [...new Set(projects.flatMap((p) => p.data.platforms))].sort()
   </div>
   <p class="muted" id="count"></p>
   <div class="grid" id="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+  <KofiBox />
 
   <script>
     const params = new URLSearchParams(location.search);

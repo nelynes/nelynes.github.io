@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ReviewCard from '../components/ReviewCard.astro';
+import KofiBox from '../components/KofiBox.astro';
 import SubscribeBox from '../components/SubscribeBox.astro';
 import { getAllReviews } from '../lib/reviews';
 import { SITE, TYPES, url } from '../consts';
@@ -40,4 +41,5 @@ const reviews = (await getAllReviews()).slice(0, 4);
   </section>
 
   <SubscribeBox />
+  <KofiBox />
 </Base>
