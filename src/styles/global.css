@@ -108,11 +108,13 @@ main { width: min(1100px, 100% - 2rem); margin: 0 auto; flex: 1; padding-bottom:
 
 .review-card .cover { aspect-ratio: 10/9; }
 .chip.ext { color: var(--pink); border-color: var(--pink); }
-.subscribe {
+.subscribe, .support {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 1.2rem 1.4rem; margin: 2rem 0;
 }
-.subscribe h2 { margin: 0 0 .3rem; }
-.subscribe p { margin: 0; max-width: 420px; }
+.subscribe h2, .support h2 { margin: 0 0 .3rem; }
+.subscribe p, .support p { margin: 0; max-width: 420px; }
 .subscribe iframe { max-width: 100%; border: 0; border-radius: 8px; background: #fff; }
+.footer-links { display: flex; gap: 1.2rem; }
+.nowrap { white-space: nowrap; }

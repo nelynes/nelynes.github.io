@@ -5,6 +5,7 @@ export const SITE = {
   title: 'Retro Nelynes',
   tagline: 'Retro games, emulation, translations, ports and the odd board game.',
   github: 'https://github.com/nelynes',
+  kofi: 'https://ko-fi.com/nelynes',
 };
 
 export const TYPES = {
