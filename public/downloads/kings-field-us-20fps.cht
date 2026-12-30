@@ -1,0 +1,5 @@
+cheats = 1
+
+cheat0_desc = "Lock US Version to 20FPS"
+cheat0_code = "D00178A4 0002+800178A4 0003"
+cheat0_enable = false

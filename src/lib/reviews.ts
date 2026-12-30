@@ -35,10 +35,11 @@ export async function getAllReviews(): Promise<ReviewItem[]> {
   const local: ReviewItem[] = (await getCollection('reviews')).map((r) => ({
     title: r.data.title,
     game: r.data.title,
-    series: 'Review',
+    series: r.data.series,
     platform: r.data.platform,
     summary: r.data.summary,
     date: r.data.date,
+    image: r.data.cover && url(r.data.cover),
     href: url(`/reviews/${r.id}/`),
     external: false,
   }));

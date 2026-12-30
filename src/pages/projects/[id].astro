@@ -9,7 +9,8 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const d = project.data;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
+const toc = headings.filter((h) => h.depth === 2);
 ---
 <Base title={d.title} description={d.summary}>
   <article class="project">
@@ -23,7 +24,13 @@ const { Content } = await render(project);
       {d.areas.length > 0 && <><dt>Area</dt><dd>{d.areas.map((a) => <a class="chip" href={url(`/projects/?tag=${slugify(a)}`)}>{a}</a>)}</dd></>}
       <dt>Updated</dt><dd>{d.updated.toISOString().slice(0, 10)}</dd>
     </dl>
-    {d.links.length > 0 && <div class="buttons">{d.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}</div>}
+    {d.links.length > 0 && <div class="buttons">{d.links.map((l) => <a class="button" href={l.url.startsWith('/') ? url(l.url) : l.url}>{l.label}</a>)}</div>}
+    {d.type === 'guides' && toc.length > 3 && (
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
     <div class="prose"><Content /></div>
     <KofiBox />
   </article>
