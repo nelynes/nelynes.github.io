@@ -25,7 +25,9 @@ const reviews = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/reviews' }),
   schema: z.object({
     title: z.string(),
+    series: z.string().default('Review'),
     platform: z.string(),
+    cover: z.string().optional(), // path under /public
     date: z.coerce.date(),
     summary: z.string(),
     verdict: z.string().optional(),

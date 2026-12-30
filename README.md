@@ -18,7 +18,9 @@ This is the source for the Retro Nelynes project site. It's built with [Astro](h
 
 Reviews come from the Substack at https://retronelynes.substack.com. Once a day the site pulls new posts from the Substack feed, saves them to `src/data/substack-posts.json`, and republishes. Posts are never removed from that file, so older reviews stay listed after they drop out of Substack's feed, which only shows the newest 20. To pull right away, open the repo's Actions tab, choose "Deploy to GitHub Pages", then "Run workflow".
 
-To add a review that isn't on Substack, add a Markdown file to `src/content/reviews/`, the same way as a project.
+To add a review that isn't on Substack, add a Markdown file to `src/content/reviews/`, the same way as a project. Set `series` to `Mini-Review` for a short one, and `cover` to an image path.
+
+Images used inside pages live in `public/images/`, maps in `public/maps/`, and files to download in `public/downloads/`. Link to them by path, e.g. `/downloads/my-file.zip`.
 
 To change the types or areas, edit `src/consts.ts`.
 

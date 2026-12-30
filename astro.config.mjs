@@ -6,4 +6,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://nelynes.github.io',
   base: '/',
+  redirects: {
+    // Old address, from when this page linked to Notion.
+    '/reviews/mini-retro-reviews': '/reviews/2021-moon-escape/',
+  },
 });
